@@ -1,5 +1,5 @@
 /* JOO RUN service worker: app shell cached, works fully offline. */
-const CACHE = 'joo-run-v1';
+const CACHE = 'joo-run-v2';
 const ASSETS = [
   './',
   './index.html',

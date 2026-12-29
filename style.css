@@ -346,3 +346,80 @@ body {
   .screen { gap: 10px; }
   .hints { display: none; }
 }
+
+/* ------------------------------------------------------------- power-ups */
+.powers {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 58px);
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.pchip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 108px;
+  padding: 6px 10px 8px;
+  border-radius: 13px;
+  background: rgba(8, 14, 26, 0.72);
+  border: 1px solid rgba(127, 208, 255, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  animation: pchip-in 0.22s cubic-bezier(0.22, 1.3, 0.4, 1);
+}
+
+@keyframes pchip-in {
+  from { transform: scale(0.7) translateY(-6px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.pchip .pico svg {
+  display: block;
+}
+
+.pchip .plbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #a8c2dc;
+  letter-spacing: 0;
+}
+
+.pchip .pico {
+  font-size: 17px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 0 6px rgba(127, 208, 255, 0.5));
+}
+
+.pchip .ptime {
+  font-size: 13px;
+  font-weight: 800;
+  color: #dff1ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.pchip .pbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pchip .pbar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7fd0ff, #f5c451);
+  transition: width 0.15s linear;
+}
